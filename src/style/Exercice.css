@@ -1,13 +1,25 @@
-.exercise {
+.exercisesTable{
+    box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+}
+
+.row-alignment {
     width: 100%;
     display: grid;
     grid-template-columns: 3fr 1fr 1fr 3fr 1fr;
     align-items: center;
+    text-align: center;
     gap: 10px;
 }
 
-.exercise input,
-.exercise button,
+.header{
+    font-weight: 700;
+    background-color: var(--orange);
+    border-radius: 0.5rem 0.5rem 0 0;
+    color: white;
+}
+
+.row-alignment input,
+.row-alignment button,
 .add-btn {
     height: 100%;
     box-sizing: border-box;
@@ -22,25 +34,25 @@
 }
 
 .validate-btn, .delete-btn, .add-btn {
-    color: #fff;
+    color: white;
     font-weight: 700;
     cursor: pointer;
 }
 
 .validate-btn, .add-btn {
-    background: oklch(62.3% 0.214 259.815);
+    background: var(--enabled-button-bg);
 }
 
 .validate-btn:hover, .add-btn:hover {
-    background: oklch(48.8% 0.243 264.376);
+    background: var(--enabled-button-bg-hover);
 }
 
 .delete-btn {
-    background: oklch(55.1% 0.027 264.364);
+    background: var(--disabled-button-bg);
 }
 
 .delete-btn:hover {
-    background: oklch(37.3% 0.034 259.733);
+    background: var(--disabled-button-bg-hover);
 }
 
 .validate-btn::after {
@@ -67,8 +79,4 @@
     .add-btn::before {
         content: "Ajouter ";
     }
-}
-
-.hidden {
-    display: none;
 }
