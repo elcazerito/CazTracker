@@ -41,6 +41,16 @@ function ExerciseInput() {
 
   return (
     <>
+      {list.map((item, index) => (
+        <Exercise
+          key={index}
+          {...item}
+          onDelete={() =>
+            setList(list.filter((_, i) => i !== index))
+          }
+        />
+      ))}
+      
       {!showInputs && (
         <button
           className="add-btn bold"
@@ -49,7 +59,7 @@ function ExerciseInput() {
       )}
 
       {showInputs && (
-        <div className="Exercise">
+        <div className="exercise">
           <input
             type="text"
             placeholder="Nom de l'exercice"
@@ -80,17 +90,6 @@ function ExerciseInput() {
           ></button>
         </div>
       )}
-
-      {/* Liste des exercices */}
-      {list.map((item, index) => (
-        <Exercise
-          key={index}
-          {...item}
-          onDelete={() =>
-            setList(list.filter((_, i) => i !== index))
-          }
-        />
-      ))}
     </>
   );
 }
